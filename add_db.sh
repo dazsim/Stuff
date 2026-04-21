@@ -92,8 +92,9 @@ trap cleanup EXIT
   printf 'CREATE DATABASE `%s`;\n' "$DB_NAME"
   printf "CREATE USER '%s'@'localhost' IDENTIFIED BY '%s';\n" "$DB_USER" "$pass_sql"
   printf "CREATE USER '%s'@'%%' IDENTIFIED BY '%s';\n" "$DB_USER" "$pass_sql"
-  printf "GRANT ALL PRIVILEGES ON `%s`.* TO '%s'@'localhost';\n" "$DB_NAME" "$DB_USER"
-  printf "GRANT ALL PRIVILEGES ON `%s`.* TO '%s'@'%%';\n" "$DB_NAME" "$DB_USER"
+  # Single-quoted formats so backticks are literal (double quotes would run command substitution).
+  printf 'GRANT ALL PRIVILEGES ON `%s`.* TO '\''%s'\''@'\''localhost'\'';\n' "$DB_NAME" "$DB_USER"
+  printf 'GRANT ALL PRIVILEGES ON `%s`.* TO '\''%s'\''@'\''%%'\'';\n' "$DB_NAME" "$DB_USER"
   printf '%s\n' 'FLUSH PRIVILEGES;'
 } >"$tmp"
 
